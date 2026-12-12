@@ -194,6 +194,9 @@ h2 { margin-bottom: 0; font-size: clamp(37px, 4vw, 52px); line-height: 1.12; }
 .form-required-note { color: #788273; font-size: 10px; }
 .form-delivery-note, .form-status { margin: 13px 0 0; color: #788273; font-size: 10px; line-height: 1.6; }
 .form-status { color: var(--green); }
+.form-status[data-state="error"] { color: #a64b37; }
+.form-status[data-state="sending"] { color: #7a672f; }
+.contact-submit:disabled { cursor: wait; opacity: .7; }
 
 html.motion-ready [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
 html.motion-ready [data-reveal].is-visible { opacity: 1; transform: translateY(0); }

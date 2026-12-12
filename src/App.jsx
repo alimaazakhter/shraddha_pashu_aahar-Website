@@ -17,6 +17,7 @@ import {
 } from 'lucide-react'
 
 const CONTACT_EMAIL = 'patelamit.10466@gmail.com'
+const WEB3FORMS_ACCESS_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ''
 
 const products = [
   {
@@ -71,6 +72,8 @@ function BrandMark() {
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [contactStatus, setContactStatus] = useState('')
+  const [contactStatusType, setContactStatusType] = useState('')
+  const [isSending, setIsSending] = useState(false)
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -98,28 +101,52 @@ function App() {
 
   const closeMenu = () => setMenuOpen(false)
 
-  const handleContactSubmit = (event) => {
+  const handleContactSubmit = async (event) => {
     event.preventDefault()
 
-    const formData = new FormData(event.currentTarget)
-    const name = formData.get('name').toString().trim()
-    const email = formData.get('email').toString().trim()
-    const phone = formData.get('phone').toString().trim() || 'Not provided'
-    const topic = formData.get('topic').toString()
-    const message = formData.get('message').toString().trim()
-    const subject = `Website enquiry: ${topic}`
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Phone: ${phone}`,
-      `Topic: ${topic}`,
-      '',
-      'Message:',
-      message,
-    ].join('\n')
+    if (!WEB3FORMS_ACCESS_KEY) {
+      setContactStatusType('error')
+      setContactStatus('Automatic email setup pending hai. Free Web3Forms access key set hone tak WhatsApp se message karein.')
+      return
+    }
 
-    setContactStatus('Email draft tayyar hai. Apne email app me Send dabakar message bhejein.')
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    const form = event.currentTarget
+    const formData = Object.fromEntries(new FormData(form))
+    setIsSending(true)
+    setContactStatusType('sending')
+    setContactStatus('Message bheja ja raha hai…')
+
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          access_key: WEB3FORMS_ACCESS_KEY,
+          subject: `Website enquiry: ${formData.topic}`,
+          from_name: 'Shraddha Pashu Aahar',
+          replyto: formData.email,
+          botcheck: '',
+        }),
+      })
+      const result = await response.json()
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || 'Submission failed')
+      }
+
+      form.reset()
+      setContactStatusType('success')
+      setContactStatus('Dhanyavaad! Aapka message email par bhej diya gaya hai.')
+    } catch {
+      setContactStatusType('error')
+      setContactStatus('Message send nahi hua. Kripya WhatsApp se contact karein ya thodi der baad try karein.')
+    } finally {
+      setIsSending(false)
+    }
   }
 
   return (
@@ -381,11 +408,17 @@ function App() {
                 </label>
               </div>
               <div className="form-submit-row">
-                <button className="contact-submit" type="submit">Prepare email <Send size={16} /></button>
+                <button className="contact-submit" disabled={isSending} type="submit">
+                  {isSending ? 'Sending…' : 'Send'} <Send size={16} />
+                </button>
                 <span className="form-required-note">* Required</span>
               </div>
-              <p className="form-delivery-note">Submit karne par email draft khulega. Message bhejne ke liye apne email app me Send dabayein.</p>
-              <p className="form-status" aria-live="polite" role="status">{contactStatus}</p>
+              <p className="form-delivery-note">
+                {WEB3FORMS_ACCESS_KEY
+                  ? 'Message directly business email par deliver hoga.'
+                  : 'Automatic delivery enable karne ke liye free Web3Forms access key set karein.'}
+              </p>
+              <p className="form-status" data-state={contactStatusType} aria-live="polite" role="status">{contactStatus}</p>
             </form>
           </div>
         </section>
