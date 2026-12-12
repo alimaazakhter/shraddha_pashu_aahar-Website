@@ -5,14 +5,18 @@ import {
   Droplets,
   Layers3,
   Leaf,
+  Mail,
   MapPin,
   Menu,
   MessageCircle,
   Milk,
   PhoneCall,
+  Send,
   Wheat,
   X,
 } from 'lucide-react'
+
+const CONTACT_EMAIL = 'patelamit.10466@gmail.com'
 
 const products = [
   {
@@ -47,6 +51,7 @@ const navLinks = [
   { label: 'Our range', href: '#our-range' },
   { label: 'Feed guide', href: '#feed-guide' },
   { label: 'Find us', href: '#find-us' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 function BrandMark() {
@@ -65,6 +70,7 @@ function BrandMark() {
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false)
+  const [contactStatus, setContactStatus] = useState('')
 
   useEffect(() => {
     if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -91,6 +97,30 @@ function App() {
   }, [])
 
   const closeMenu = () => setMenuOpen(false)
+
+  const handleContactSubmit = (event) => {
+    event.preventDefault()
+
+    const formData = new FormData(event.currentTarget)
+    const name = formData.get('name').toString().trim()
+    const email = formData.get('email').toString().trim()
+    const phone = formData.get('phone').toString().trim() || 'Not provided'
+    const topic = formData.get('topic').toString()
+    const message = formData.get('message').toString().trim()
+    const subject = `Website enquiry: ${topic}`
+    const body = [
+      `Name: ${name}`,
+      `Email: ${email}`,
+      `Phone: ${phone}`,
+      `Topic: ${topic}`,
+      '',
+      'Message:',
+      message,
+    ].join('\n')
+
+    setContactStatus('Email draft tayyar hai. Apne email app me Send dabakar message bhejein.')
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+  }
 
   return (
     <>
@@ -292,6 +322,71 @@ function App() {
           <div className="visit-photo" data-reveal>
             <img src="/images/feed-pellets.jpeg" alt="Cattle feed pellets held in hand" loading="lazy" />
             <div className="visit-seal"><Wheat size={20} /><span>SHRADDHA<br />PASHU AAHAR</span></div>
+          </div>
+        </section>
+
+        <section className="contact-band" id="contact">
+          <div className="section-wrap contact-layout">
+            <div className="contact-copy" data-reveal>
+              <div className="section-kicker"><span>06</span> Get in touch</div>
+              <h2>Chaliye,<br /><em>baat karte hain.</em></h2>
+              <p>Product availability, feed ingredients, ya kisi bhi sawaal ke liye message bhejein. Hum jald jawab dene ki koshish karenge.</p>
+              <a className="contact-email-link" href={`mailto:${CONTACT_EMAIL}`}>
+                <Mail size={18} /> {CONTACT_EMAIL}
+              </a>
+              <p className="contact-response-note">Email app na khule? Humein WhatsApp par message karein.</p>
+              <a
+                className="contact-whatsapp-link"
+                href="https://wa.me/919574310466?text=Namaste%2C%20mujhe%20Pashu%20Aahar%20ke%20products%20ki%20jankari%20chahiye."
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle size={17} /> WhatsApp par baat karein
+              </a>
+            </div>
+
+            <form className="contact-form" onSubmit={handleContactSubmit} data-reveal>
+              <div className="contact-form-heading">
+                <div>
+                  <span className="form-kicker">SHRADDHA PASHU AAHAR</span>
+                  <h3>Send an enquiry</h3>
+                </div>
+                <span className="form-mark" aria-hidden="true"><Mail size={19} /></span>
+              </div>
+              <div className="form-fields">
+                <label className="form-field">
+                  <span>Your name <b>*</b></span>
+                  <input autoComplete="name" maxLength="80" name="name" placeholder="Name" required />
+                </label>
+                <label className="form-field">
+                  <span>Email address <b>*</b></span>
+                  <input autoComplete="email" maxLength="254" name="email" placeholder="you@example.com" required type="email" />
+                </label>
+                <label className="form-field">
+                  <span>Phone number <small>Optional</small></span>
+                  <input autoComplete="tel" maxLength="25" name="phone" placeholder="Your phone number" type="tel" />
+                </label>
+                <label className="form-field">
+                  <span>What is it about? <b>*</b></span>
+                  <select defaultValue="Product enquiry" name="topic">
+                    <option>Product enquiry</option>
+                    <option>Feed availability</option>
+                    <option>Bulk order</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label className="form-field form-field-wide">
+                  <span>Your message <b>*</b></span>
+                  <textarea maxLength="1500" name="message" placeholder="Aapko kis product ya jankari ki zaroorat hai?" required rows="4" />
+                </label>
+              </div>
+              <div className="form-submit-row">
+                <button className="contact-submit" type="submit">Prepare email <Send size={16} /></button>
+                <span className="form-required-note">* Required</span>
+              </div>
+              <p className="form-delivery-note">Submit karne par email draft khulega. Message bhejne ke liye apne email app me Send dabayein.</p>
+              <p className="form-status" aria-live="polite" role="status">{contactStatus}</p>
+            </form>
           </div>
         </section>
       </main>
