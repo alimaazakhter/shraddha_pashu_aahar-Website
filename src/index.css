@@ -71,7 +71,7 @@ h2 { margin-bottom: 0; font-size: clamp(37px, 4vw, 52px); line-height: 1.12; }
 .intro-copy .text-link { margin-top: 8px; }
 
 .feed-ribbon { overflow: hidden; padding-block: 17px; background: #e9eee2; border-block: 1px solid var(--line); }
-.feed-ribbon-track { display: flex; width: max-content; animation: feed-ribbon-scroll 34s linear infinite; }
+.feed-ribbon-track { display: flex; width: max-content; animation: feed-ribbon-scroll 108s linear infinite; }
 .feed-ribbon:hover .feed-ribbon-track { animation-play-state: paused; }
 .feed-ribbon-group { display: flex; align-items: center; gap: 25px; padding-right: 50px; color: var(--green); font-size: 10px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; white-space: nowrap; }
 .ribbon-dot { color: #aa8438; font-size: 19px; font-weight: 400; }
@@ -231,7 +231,7 @@ html.motion-ready .product-list.is-visible .product-row { opacity: 1; transform:
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
   .feed-ribbon-track { animation: none; }
-  .feed-ribbon-group:nth-child(2) { display: none; }
+  .feed-ribbon-group:not(:first-child) { display: none; }
   .feed-ribbon-track { width: 100%; justify-content: center; }
   .feed-ribbon-group { justify-content: center; flex-wrap: wrap; padding-inline: 12px; white-space: normal; }
 }

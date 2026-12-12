@@ -163,7 +163,7 @@ function App() {
 
         <div className="feed-ribbon" aria-label="Gaay-bhais, bachhde, cattle feed. Poshan Sahi, Utpadan Sahi.">
           <div className="feed-ribbon-track" aria-hidden="true">
-            {[0, 1].map((copy) => (
+            {Array.from({ length: 8 }, (_, copy) => (
               <div className="feed-ribbon-group" key={copy}>
                 <span>Gaay-bhais</span><span className="ribbon-dot">·</span>
                 <span>Bachhde</span><span className="ribbon-dot">·</span>
