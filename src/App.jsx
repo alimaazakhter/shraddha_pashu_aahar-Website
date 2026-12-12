@@ -199,8 +199,8 @@ function App() {
             </div>
           </div>
           <div className="hero-visual" data-reveal>
-            <img src="/images/dairy-farm.jpeg" alt="Dairy farmer with his herd at a farm" />
-            <div className="image-caption"><span>Made for the rhythm of farm life</span><span>01 / 04</span></div>
+            <img src="/images/shraddha-storefront.jpeg" alt="Shraddha Pashu Aahar shop in Virpur, stocked with cattle feed bags" />
+            <div className="image-caption"><span>Aapka apna Shraddha Pashu Aahar · Virpur</span><span>SHOP / 01</span></div>
             <span className="hero-stamp" aria-hidden="true"><Wheat size={22} /><span>From<br />Virpur</span></span>
           </div>
         </section>

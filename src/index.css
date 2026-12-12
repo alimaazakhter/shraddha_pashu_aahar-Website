@@ -229,6 +229,7 @@ html.motion-ready .product-list.is-visible .product-row { opacity: 1; transform:
   .main-nav > a:not(.nav-cta) { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .nav-cta { justify-content: center; margin-top: 14px; }
   .hero { min-height: auto; grid-template-columns: 1fr; gap: 36px; padding-block: 54px 60px; }
+  .hero-visual { order: -1; }
   .hero-copy { padding-top: 0; }
   h1 { max-width: 570px; font-size: clamp(47px, 9vw, 66px); }
   .hero-note { margin-top: 30px; }
