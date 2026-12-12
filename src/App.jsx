@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import {
   ArrowRight,
   ArrowUpRight,
+  CircleCheck,
   Droplets,
   Layers3,
   Leaf,
@@ -73,6 +74,8 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [contactStatus, setContactStatus] = useState('')
   const [contactStatusType, setContactStatusType] = useState('')
+  const [submittedName, setSubmittedName] = useState('')
+  const [submittedEmail, setSubmittedEmail] = useState('')
   const [isSending, setIsSending] = useState(false)
 
   useEffect(() => {
@@ -112,6 +115,7 @@ function App() {
 
     const form = event.currentTarget
     const formData = Object.fromEntries(new FormData(form))
+    setContactStatus('')
     setIsSending(true)
     setContactStatusType('sending')
     setContactStatus('Message bheja ja raha hai…')
@@ -138,9 +142,10 @@ function App() {
         throw new Error(result.message || 'Submission failed')
       }
 
+      setSubmittedName(formData.name.trim())
+      setSubmittedEmail(formData.email.trim())
       form.reset()
       setContactStatusType('success')
-      setContactStatus('Dhanyavaad! Aapka message email par bhej diya gaya hai.')
     } catch {
       setContactStatusType('error')
       setContactStatus('Message send nahi hua. Kripya WhatsApp se contact karein ya thodi der baad try karein.')
@@ -372,6 +377,31 @@ function App() {
               </a>
             </div>
 
+            {contactStatusType === 'success' ? (
+              <div className="contact-form contact-success" role="status" aria-live="polite">
+                <span className="success-mark"><CircleCheck size={30} strokeWidth={1.7} /></span>
+                <p className="success-kicker">ENQUIRY SENT</p>
+                <h3>Shukriya, {submittedName}!</h3>
+                <p className="success-copy">Aapka message Shraddha Pashu Aahar tak pahunch gaya hai.</p>
+                <div className="success-recipient">
+                  <span>Reply is email par aayega</span>
+                  <strong>{submittedEmail}</strong>
+                </div>
+                <p className="success-footnote">Reply na mile toh apna Spam folder bhi check kar lena.</p>
+                <button
+                  className="send-another-link"
+                  type="button"
+                  onClick={() => {
+                    setContactStatus('')
+                    setContactStatusType('')
+                    setSubmittedName('')
+                    setSubmittedEmail('')
+                  }}
+                >
+                  Send another enquiry <ArrowRight size={16} />
+                </button>
+              </div>
+            ) : (
             <form className="contact-form" onSubmit={handleContactSubmit} data-reveal>
               <div className="contact-form-heading">
                 <div>
@@ -420,6 +450,7 @@ function App() {
               </p>
               <p className="form-status" data-state={contactStatusType} aria-live="polite" role="status">{contactStatus}</p>
             </form>
+            )}
           </div>
         </section>
       </main>
